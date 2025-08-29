@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Svatební pub kvíz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e6d5b9; /* Podzimní béžová */
+            color: #5c3d2e; /* Tmavě hnědá */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        .button {
+            background-color: #d97d54; /* Spálená oranžová */
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button:hover {
+            background-color: #c4633f; /* Tmavší oranžová */
+            transform: translateY(-2px);
+        }
+        .image-container {
+            margin-top: 1.5rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #d97d54; /* Podzimní oranžový okraj */
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center">
+
+    <div id="quiz-container" class="container"></div>
+
+    <script>
+        const questions = [
+            {
+                slide: "Úvod",
+                heading: "Svatební pub kvíz pro Blanku a Jarina",
+                text: "Vítejte u našeho svatebního pub kvízu! Dnes prověříme, jak dobře znáte naše novomanžele, Blanku a Jarina. Připravte si tužky a papír a jdeme na to! Zapisujte si odpovědi, na konci si je společně zkontrolujeme.",
+                image: null
+            },
+            {
+                slide: "Otázka 1",
+                heading: "Otázka č. 1",
+                text: "Jaký jeden druh plyšového zvířátka měli Jarouš i Blanka, než se poznali?",
+                image: 'https://cdn.myshoptet.com/usr/www.priveskynaklice.cz/user/shop/big/472_zviratka-plysova.png?65198c23'
+            },
+            {
+                slide: "Otázka 2",
+                heading: "Otázka č. 2",
+                text: "V den, kdy se Blanka a Jarin poznali, prodávala Blanka dům v Přílepech. Co tam Jarin musel opravit?",
+                image: 'https://1884403144.rsc.cdn77.org/foto/oprava-sluzba-hodinovy-manzel/NDgweDMwNi9zbWFydC9pbWc/412884.jpg?v=0&st=kfsFQA1DUsgtULMYwErbQH1pxHyttH1ial5VRkCqI3Y&ts=1600812000&e=0'
+            },
+            {
+                slide: "Otázka 3",
+                heading: "Otázka č. 3",
+                text: "Jejich první společné rande bylo 12. 2. 2022. Kam spolu vyrazili?",
+                image: 'https://chutnakava.cz/wp-content/uploads/2020/08/zapad-slunce-s-kavou-1200x697.jpg'
+            },
+            {
+                slide: "Otázka 4",
+                heading: "Otázka č. 4",
+                text: "Jakého zaměření byla vysoká škola, kterou Jarin ještě při studiu práv začal, ale nikdy nedokončil?",
+                image: 'https://i.iinfo.cz/images/409/isifa-com-studenti-vysoka-skola-titul-1.jpg'
+            },
+            {
+                slide: "Otázka 5",
+                heading: "Otázka č. 5",
+                text: "Co vyráběla společnost, ve které Blanka pracovala před mateřskou dovolenou?",
+                image: 'https://img.ihned.cz/attachment.php/530/73682530/9wtWf6Ais4BlDbE2FhUrRNo3K7eIxGVn/jarvis_5d1a39ec498ec245742b69bd.jpeg'
+            },
+            {
+                slide: "Otázka 6",
+                heading: "Otázka č. 6",
+                text: "Jakému českému fotbalovému klubu Jarin fandil, než přesedlal na současný Baník?",
+                image: 'https://www.rytiskla.cz/fotky2612/fotos/gen320/gen__vyr_3035_FC_Banik_Ostrava_-logo--svg.png'
+            },
+            {
+                slide: "Otázka 7",
+                heading: "Otázka č. 7",
+                text: "V jakém městě Blanka bydlela, než začali žít s Jarinem společně v Dolních Bojanovicích?",
+                image: 'https://zena-in.cz/media/2020/08/05/5f2a9184e1206obrazek.jpg'
+            },
+            {
+                slide: "Otázka 8",
+                heading: "Otázka č. 8",
+                text: "Po dokončení vysoké školy začal Jarin pracovat jako koncipient u pana Kubíka, který ho poslal na zkušenou do jedné větší společnosti. Jak se společnost jmenovala?",
+                image: 'https://backend.edukee.cz/uploads/Advokatni_koncipient_0537880cac.jpeg'
+            },
+            {
+                slide: "Otázka 9",
+                heading: "Otázka č. 9",
+                text: "V jakém rádiu Blanka pracovala v Ostravě?",
+                image: 'https://img-cdn.heureka.group/v1/3cfcfb88-3b0c-4331-8bad-ad2397383fc0/digitalni-radio.jpg'
+            },
+            {
+                slide: "Otázka 10",
+                heading: "Otázka č. 10",
+                text: "Kdo jste si někdy googlili Jarinovo jméno po roce 2022, určitě víte, že má nechvalně známého jmenovce. Za co byl Jarinův jmenovec odsouzen?",
+                image: 'https://cdn.administrace.tv/2025/05/23/hd/778a51d503a3699ef2a00e3963b08547.jpg'
+            },
+            {
+                slide: "Otázka 11",
+                heading: "Otázka č. 11",
+                text: "U Blanky bylo hledání slavného jmenovce složitější, ale nerad bych ji o to ošidil, takže na fotce vidíte ošklivého zeleného orka jménem Blanka, z jedné bojové počítačové hry. Mě zajímá název té hry.",
+                image: 'https://www.streetfighter.com/5/en-us/wp-content/uploads/2018/02/Blanka_Nostalgia.jpg'
+            },
+            {
+                slide: "Odpovědi",
+                heading: "Správné odpovědi",
+                text: `
+                    <ul class="text-left leading-relaxed">
+                        <li>1. Surikata</li>
+                        <li>2. Kotel</li>
+                        <li>3. Hostýn</li>
+                        <li>4. Ekonomika na Masarykově univerzitě v Brně</li>
+                        <li>5. Pece na chleba</li>
+                        <li>6. AC Sparta Praha</li>
+                        <li>7. Kroměříž</li>
+                        <li>8. NWT Computer</li>
+                        <li>9. Radio Čas Rock</li>
+                        <li>10. Za vraždu</li>
+                        <li>11. Street Fighter</li>
+                    </ul>
+                `,
+                image: null
+            }
+        ];
+
+        let currentSlide = 0;
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderSlide() {
+            const slide = questions[currentSlide];
+            quizContainer.innerHTML = `
+                <div class="card">
+                    <h2 class="text-3xl font-bold mb-4">${slide.heading}</h2>
+                    <p class="text-lg mb-6">${slide.text}</p>
+                    ${slide.image ? `<div class="image-container"><img src="${slide.image}" alt="Ilustrace k otázce"></div>` : ''}
+                </div>
+                <button id="next-button" class="button mt-8">
+                    ${currentSlide < questions.length - 1 ? 'Další otázka' : 'Konec kvízu'}
+                </button>
+            `;
+            document.getElementById('next-button').addEventListener('click', nextSlide);
+        }
+
+        function nextSlide() {
+            if (currentSlide < questions.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        }
+
+        // Initial render
+        renderSlide();
+    </script>
+
+</body>
+</html>
